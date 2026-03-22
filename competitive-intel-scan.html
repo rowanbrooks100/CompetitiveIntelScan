@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitive Intel Scan — Hawke AI Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hawke-red: #DC2626;
+    --hawke-dark-red: #991B1B;
+    --hawke-black: #0A0A0A;
+    --hawke-white: #FFFFFF;
+    --hawke-off-white: #F8F7F4;
+    --hawke-gray-50: #FAFAFA;
+    --hawke-gray-100: #F4F4F5;
+    --hawke-gray-200: #E4E4E7;
+    --hawke-gray-300: #D4D4D8;
+    --hawke-gray-400: #A1A1AA;
+    --hawke-gray-500: #71717A;
+    --hawke-gray-600: #52525B;
+    --hawke-gray-700: #3F3F46;
+    --hawke-gray-800: #27272A;
+    --hawke-mono: 'JetBrains Mono', monospace;
+    --hawke-sans: 'DM Sans', sans-serif;
+    --hawke-serif: 'Instrument Serif', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--hawke-sans);
+    background: var(--hawke-off-white);
+    color: var(--hawke-black);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--hawke-black);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-logo {
+    width: 32px;
+    height: 32px;
+    background: var(--hawke-red);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .header-logo svg { width: 18px; height: 18px; }
+  .header-title {
+    color: var(--hawke-white);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .header-sub {
+    color: var(--hawke-gray-400);
+    font-family: var(--hawke-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── Progress ── */
+  .progress-bar {
+    background: var(--hawke-white);
+    border-bottom: 1px solid var(--hawke-gray-200);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .progress-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--hawke-gray-400);
+    letter-spacing: 0.02em;
+  }
+  .progress-step.active { color: var(--hawke-black); }
+  .progress-step.completed { color: var(--hawke-red); }
+  .progress-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--hawke-gray-300);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--hawke-mono);
+  }
+  .progress-step.active .progress-dot {
+    border-color: var(--hawke-red);
+    background: var(--hawke-red);
+    color: var(--hawke-white);
+  }
+  .progress-step.completed .progress-dot {
+    border-color: var(--hawke-red);
+    background: var(--hawke-red);
+    color: var(--hawke-white);
+  }
+  .progress-line {
+    flex: 0 0 40px;
+    height: 1px;
+    background: var(--hawke-gray-300);
+  }
+  .progress-step.completed + .progress-line { background: var(--hawke-red); }
+
+  /* ── Main ── */
+  .main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .phase-title {
+    font-family: var(--hawke-serif);
+    font-size: 36px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .phase-subtitle {
+    color: var(--hawke-gray-500);
+    font-size: 15px;
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  /* ── Form Elements ── */
+  .field-group {
+    margin-bottom: 24px;
+  }
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--hawke-gray-600);
+    margin-bottom: 8px;
+  }
+  .field-label .optional {
+    font-weight: 400;
+    color: var(--hawke-gray-400);
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 11px;
+  }
+  input[type="text"], input[type="url"], textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: var(--hawke-sans);
+    font-size: 14px;
+    border: 1px solid var(--hawke-gray-200);
+    border-radius: 8px;
+    background: var(--hawke-white);
+    color: var(--hawke-black);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input:focus, textarea:focus {
+    border-color: var(--hawke-red);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--hawke-gray-400);
+  }
+  textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--hawke-white);
+    border: 1px solid var(--hawke-gray-200);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--hawke-gray-300); }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .card-number {
+    font-family: var(--hawke-mono);
+    font-size: 11px;
+    color: var(--hawke-red);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .card-remove {
+    background: none;
+    border: none;
+    color: var(--hawke-gray-400);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .card-remove:hover {
+    color: var(--hawke-red);
+    background: rgba(220, 38, 38, 0.06);
+  }
+
+  /* ── Competitor Discovery Cards ── */
+  .discovery-card {
+    background: var(--hawke-white);
+    border: 1px solid var(--hawke-gray-200);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .discovery-card.selected {
+    border-color: var(--hawke-red);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+  }
+  .discovery-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .discovery-name {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .discovery-url {
+    font-family: var(--hawke-mono);
+    font-size: 12px;
+    color: var(--hawke-gray-500);
+  }
+  .discovery-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .discovery-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--hawke-gray-500);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .discovery-field input {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .discovery-check {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+  }
+
+  /* ── Toggle / Checkbox ── */
+  .check-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--hawke-gray-300);
+    background: var(--hawke-white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .check-btn.checked {
+    border-color: var(--hawke-red);
+    background: var(--hawke-red);
+  }
+  .check-btn svg { width: 14px; height: 14px; stroke: white; display: none; }
+  .check-btn.checked svg { display: block; }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    font-family: var(--hawke-sans);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary {
+    background: var(--hawke-red);
+    color: var(--hawke-white);
+  }
+  .btn-primary:hover { background: var(--hawke-dark-red); }
+  .btn-primary:disabled {
+    background: var(--hawke-gray-300);
+    cursor: not-allowed;
+  }
+  .btn-secondary {
+    background: var(--hawke-white);
+    color: var(--hawke-black);
+    border: 1px solid var(--hawke-gray-200);
+  }
+  .btn-secondary:hover {
+    border-color: var(--hawke-gray-400);
+    background: var(--hawke-gray-50);
+  }
+  .btn-ghost {
+    background: none;
+    border: none;
+    color: var(--hawke-red);
+    font-weight: 500;
+    padding: 8px 0;
+  }
+  .btn-ghost:hover { text-decoration: underline; }
+
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    align-items: center;
+  }
+
+  /* ── Loading State ── */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.95);
+    z-index: 1000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  .loading-overlay.visible { display: flex; }
+  .loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--hawke-gray-200);
+    border-top-color: var(--hawke-red);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text {
+    font-size: 15px;
+    color: var(--hawke-gray-600);
+    text-align: center;
+    max-width: 360px;
+    line-height: 1.6;
+  }
+  .loading-phase {
+    font-family: var(--hawke-mono);
+    font-size: 11px;
+    color: var(--hawke-gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── Report Preview ── */
+  .report-container {
+    background: var(--hawke-white);
+    border: 1px solid var(--hawke-gray-200);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .report-header-bar {
+    background: var(--hawke-black);
+    padding: 32px 40px;
+    color: var(--hawke-white);
+  }
+  .report-header-bar h1 {
+    font-family: var(--hawke-serif);
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .report-header-bar .report-meta {
+    font-family: var(--hawke-mono);
+    font-size: 11px;
+    color: var(--hawke-gray-400);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .report-body { padding: 40px; }
+  .report-section { margin-bottom: 36px; }
+  .report-section-title {
+    font-family: var(--hawke-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--hawke-red);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hawke-gray-100);
+  }
+  .report-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--hawke-gray-700);
+  }
+  .report-text p { margin-bottom: 12px; }
+  .report-text strong { color: var(--hawke-black); font-weight: 600; }
+
+  /* ── Report Table ── */
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .report-table th {
+    text-align: left;
+    font-family: var(--hawke-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--hawke-gray-500);
+    padding: 10px 16px;
+    background: var(--hawke-gray-50);
+    border-bottom: 1px solid var(--hawke-gray-200);
+  }
+  .report-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--hawke-gray-100);
+    color: var(--hawke-gray-700);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  .report-table tr:last-child td { border-bottom: none; }
+  .report-table .client-col { 
+    background: rgba(220, 38, 38, 0.03);
+    font-weight: 500;
+    color: var(--hawke-black);
+  }
+
+  /* ── Tags ── */
+  .tag {
+    display: inline-block;
+    font-family: var(--hawke-mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+    font-weight: 500;
+  }
+  .tag-red { background: rgba(220,38,38,0.08); color: var(--hawke-red); }
+  .tag-green { background: rgba(22,163,74,0.08); color: #16A34A; }
+  .tag-yellow { background: rgba(234,179,8,0.08); color: #B45309; }
+  .tag-gray { background: var(--hawke-gray-100); color: var(--hawke-gray-500); }
+
+  /* ── Utilities ── */
+  .hidden { display: none !important; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .text-sm { font-size: 13px; color: var(--hawke-gray-500); }
+  .text-mono { font-family: var(--hawke-mono); }
+
+  /* ── Info callout ── */
+  .callout {
+    background: var(--hawke-gray-50);
+    border-left: 3px solid var(--hawke-red);
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--hawke-gray-600);
+  }
+
+  /* ── Paste Area ── */
+  .paste-section {
+    margin-top: 16px;
+  }
+  .paste-toggle {
+    font-size: 12px;
+    color: var(--hawke-gray-500);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    user-select: none;
+  }
+  .paste-toggle:hover { color: var(--hawke-red); }
+  .paste-area {
+    margin-top: 8px;
+  }
+
+  /* ── Error ── */
+  .error-msg {
+    background: rgba(220,38,38,0.06);
+    border: 1px solid rgba(220,38,38,0.15);
+    border-radius: 8px;
+    padding: 16px 20px;
+    color: var(--hawke-dark-red);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 16px;
+  }
+
+  @media print {
+    .header, .progress-bar, .btn-row, .no-print { display: none !important; }
+    .main { max-width: 100%; padding: 0; }
+    .report-container { border: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="header">
+  <div class="header-brand">
+    <div class="header-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/><path d="M12 12l8 8M20 12l-8 8"/></svg>
+    </div>
+    <div>
+      <div class="header-title">Hawke AI Studio</div>
+      <div class="header-sub">Competitive Intel Scan</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PROGRESS BAR ═══ -->
+<div class="progress-bar" id="progressBar">
+  <div class="progress-step active" data-step="1">
+    <div class="progress-dot">1</div>
+    <span>Client Info</span>
+  </div>
+  <div class="progress-line"></div>
+  <div class="progress-step" data-step="2">
+    <div class="progress-dot">2</div>
+    <span>Discover</span>
+  </div>
+  <div class="progress-line"></div>
+  <div class="progress-step" data-step="3">
+    <div class="progress-dot">3</div>
+    <span>Review & Enrich</span>
+  </div>
+  <div class="progress-line"></div>
+  <div class="progress-step" data-step="4">
+    <div class="progress-dot">4</div>
+    <span>Report</span>
+  </div>
+</div>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<div class="main">
+
+  <!-- ── PHASE 1: Client Info ── -->
+  <div id="phase1">
+    <div class="phase-title">Your Client</div>
+    <div class="phase-subtitle">Start with the business you're analyzing. We'll find their competitors next.</div>
+
+    <div class="card">
+      <div class="field-group">
+        <label class="field-label">Business Name</label>
+        <input type="text" id="clientName" placeholder="e.g., Knead Pet Products">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Website URL</label>
+        <input type="url" id="clientUrl" placeholder="https://kneadpets.com">
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">Industry / Category</label>
+          <input type="text" id="clientIndustry" placeholder="e.g., DTC Pet Products">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Location <span class="optional">(optional — for local businesses)</span></label>
+          <input type="text" id="clientLocation" placeholder="e.g., Los Angeles, CA">
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Key selling points <span class="optional">(optional — helps discovery)</span></label>
+        <textarea id="clientSelling" rows="2" placeholder="What makes this business different? Any specific services or products to focus on?"></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="startDiscovery()">Discover Competitors →</button>
+      <button class="btn btn-ghost" onclick="skipToManual()">I'll add competitors manually</button>
+    </div>
+    <div id="phase1Error"></div>
+  </div>
+
+  <!-- ── PHASE 2: Discovery ── -->
+  <div id="phase2" class="hidden">
+    <div class="phase-title">Competitor Discovery</div>
+    <div class="phase-subtitle">Select up to 3 competitors to include in the scan. Edit any details that look off.</div>
+
+    <div class="callout">
+      These competitors were identified based on your client's industry, location, and positioning. Select the ones most relevant to analyze.
+    </div>
+
+    <div id="discoveryResults"></div>
+
+    <div class="mt-24">
+      <button class="btn btn-ghost" onclick="addManualCompetitor()">+ Add competitor manually</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="toEnrichBtn" onclick="goToEnrich()">Continue to Review →</button>
+      <button class="btn btn-secondary" onclick="goBack(1)">← Back</button>
+    </div>
+    <div id="phase2Error"></div>
+  </div>
+
+  <!-- ── PHASE 3: Review & Enrich ── -->
+  <div id="phase3" class="hidden">
+    <div class="phase-title">Review & Enrich</div>
+    <div class="phase-subtitle">Confirm competitor details. Paste any additional site content for deeper analysis. Schema and technical data will be layered in automatically.</div>
+
+    <div id="enrichCards"></div>
+
+    <div class="callout mt-24">
+      <strong>Pro tip:</strong> For the richest analysis, visit each competitor's site, hit Ctrl+A → Ctrl+C on their homepage, and paste it into the "Site Content" field. The more context Claude has, the sharper the report.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="generateReport()">Generate Intel Report →</button>
+      <button class="btn btn-secondary" onclick="goBack(2)">← Back</button>
+    </div>
+    <div id="phase3Error"></div>
+  </div>
+
+  <!-- ── PHASE 4: Report ── -->
+  <div id="phase4" class="hidden">
+    <div class="phase-title">Intel Report</div>
+    <div class="phase-subtitle">Your competitive intelligence analysis is ready.</div>
+
+    <div class="btn-row no-print" style="margin-top:0; margin-bottom:24px;">
+      <button class="btn btn-primary" onclick="downloadPDF()">Download PDF ↓</button>
+      <button class="btn btn-secondary" onclick="goBack(1)">← Start New Scan</button>
+    </div>
+
+    <div class="report-container" id="reportContainer">
+      <!-- Report content injected here -->
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ LOADING OVERLAY ═══ -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-phase" id="loadingPhase">ANALYZING</div>
+  <div class="loading-text" id="loadingText">Scanning competitive landscape...</div>
+</div>
+
+<!-- ═══ PDF LIB ═══ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+// ═══════════════════════════════════
+// STATE
+// ═══════════════════════════════════
+let state = {
+  client: {},
+  discovered: [],
+  selected: [],
+  enriched: [],
+  report: null
+};
+
+// ═══════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════
+function showPhase(n) {
+  [1,2,3,4].forEach(i => {
+    document.getElementById(`phase${i}`).classList.toggle('hidden', i !== n);
+  });
+  document.querySelectorAll('.progress-step').forEach(el => {
+    const step = parseInt(el.dataset.step);
+    el.classList.remove('active', 'completed');
+    if (step === n) el.classList.add('active');
+    if (step < n) el.classList.add('completed');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack(phase) {
+  showPhase(phase);
+}
+
+// ═══════════════════════════════════
+// PHASE 1 → 2: DISCOVERY
+// ═══════════════════════════════════
+async function startDiscovery() {
+  const name = document.getElementById('clientName').value.trim();
+  const url = document.getElementById('clientUrl').value.trim();
+  const industry = document.getElementById('clientIndustry').value.trim();
+
+  if (!name || !url) {
+    showError('phase1Error', 'Business name and URL are required.');
+    return;
+  }
+
+  state.client = {
+    name, url, industry,
+    location: document.getElementById('clientLocation').value.trim(),
+    selling: document.getElementById('clientSelling').value.trim()
+  };
+
+  showLoading('DISCOVERING', 'Finding competitors in your space...');
+
+  try {
+    const locationCtx = state.client.location ? ` in ${state.client.location}` : '';
+    const prompt = `You are a competitive intelligence analyst. Given this business:
+- Name: ${name}
+- URL: ${url}
+- Industry: ${industry}
+- Location: ${state.client.location || 'Not specified'}
+- Key selling points: ${state.client.selling || 'Not specified'}
+
+Find the top 5 most relevant direct competitors${locationCtx}. For each competitor, provide:
+1. Business name
+2. Website URL (must be real, working URLs)
+3. Google Business Profile URL (if likely to exist, otherwise null)
+4. Social media profiles (Instagram, Facebook, LinkedIn, TikTok — real URLs or null)
+5. One-line description of why they're a relevant competitor
+
+Respond ONLY in valid JSON, no markdown, no preamble. Use this exact structure:
+{
+  "competitors": [
+    {
+      "name": "string",
+      "url": "string",
+      "gbp_url": "string or null",
+      "socials": {
+        "instagram": "string or null",
+        "facebook": "string or null",
+        "linkedin": "string or null",
+        "tiktok": "string or null"
+      },
+      "relevance": "string"
+    }
+  ]
+}`;
+
+    const data = await callClaude(prompt);
+    const parsed = extractJSON(data);
+
+    if (!parsed || !parsed.competitors) {
+      throw new Error('Could not parse competitor data');
+    }
+
+    state.discovered = parsed.competitors.map((c, i) => ({
+      ...c, id: `comp_${i}`, selected: i < 3
+    }));
+
+    renderDiscovery();
+    hideLoading();
+    showPhase(2);
+
+  } catch (err) {
+    hideLoading();
+    showError('phase1Error', `Discovery failed: ${err.message}. Try adding competitors manually instead.`);
+  }
+}
+
+function skipToManual() {
+  const name = document.getElementById('clientName').value.trim();
+  const url = document.getElementById('clientUrl').value.trim();
+
+  if (!name || !url) {
+    showError('phase1Error', 'Business name and URL are required.');
+    return;
+  }
+
+  state.client = {
+    name, url,
+    industry: document.getElementById('clientIndustry').value.trim(),
+    location: document.getElementById('clientLocation').value.trim(),
+    selling: document.getElementById('clientSelling').value.trim()
+  };
+
+  state.discovered = [createBlankCompetitor(0), createBlankCompetitor(1), createBlankCompetitor(2)];
+  renderDiscovery();
+  showPhase(2);
+}
+
+function createBlankCompetitor(index) {
+  return {
+    id: `comp_${index}`, name: '', url: '', gbp_url: null,
+    socials: { instagram: null, facebook: null, linkedin: null, tiktok: null },
+    relevance: '', selected: true, manual: true
+  };
+}
+
+function addManualCompetitor() {
+  if (state.discovered.length >= 8) return;
+  const idx = state.discovered.length;
+  state.discovered.push(createBlankCompetitor(idx));
+  renderDiscovery();
+}
+
+// ═══════════════════════════════════
+// RENDER: Discovery Cards
+// ═══════════════════════════════════
+function renderDiscovery() {
+  const container = document.getElementById('discoveryResults');
+  container.innerHTML = state.discovered.map((c, i) => `
+    <div class="discovery-card ${c.selected ? 'selected' : ''}" id="dcard_${i}">
+      <div class="discovery-check">
+        <button class="check-btn ${c.selected ? 'checked' : ''}" onclick="toggleSelect(${i})">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l3 3 5-5"/></svg>
+        </button>
+      </div>
+      <div class="discovery-header">
+        <div>
+          ${c.manual ? `<input type="text" value="${esc(c.name)}" placeholder="Competitor name" onchange="updateDiscovered(${i},'name',this.value)" style="font-weight:600;font-size:16px;border:none;padding:0;margin-bottom:4px;">` : `<div class="discovery-name">${esc(c.name)}</div>`}
+          ${c.manual ? `<input type="url" value="${esc(c.url)}" placeholder="https://competitor.com" onchange="updateDiscovered(${i},'url',this.value)" style="font-family:var(--hawke-mono);font-size:12px;color:var(--hawke-gray-500);border:none;padding:0;">` : `<div class="discovery-url">${esc(c.url)}</div>`}
+        </div>
+      </div>
+      ${c.relevance ? `<p class="text-sm" style="margin-bottom:16px;">${esc(c.relevance)}</p>` : ''}
+      <div class="discovery-fields">
+        <div class="discovery-field">
+          <label>Google Business Profile</label>
+          <input type="url" value="${esc(c.gbp_url || '')}" placeholder="GBP URL (if applicable)" onchange="updateDiscovered(${i},'gbp_url',this.value)">
+        </div>
+        <div class="discovery-field">
+          <label>Instagram</label>
+          <input type="url" value="${esc(c.socials?.instagram || '')}" placeholder="Instagram URL" onchange="updateDiscoveredSocial(${i},'instagram',this.value)">
+        </div>
+        <div class="discovery-field">
+          <label>Facebook</label>
+          <input type="url" value="${esc(c.socials?.facebook || '')}" placeholder="Facebook URL" onchange="updateDiscoveredSocial(${i},'facebook',this.value)">
+        </div>
+        <div class="discovery-field">
+          <label>LinkedIn</label>
+          <input type="url" value="${esc(c.socials?.linkedin || '')}" placeholder="LinkedIn URL" onchange="updateDiscoveredSocial(${i},'linkedin',this.value)">
+        </div>
+      </div>
+    </div>
+  `).join('');
+  updateSelectCount();
+}
+
+function toggleSelect(i) {
+  const selectedCount = state.discovered.filter(c => c.selected).length;
+  if (!state.discovered[i].selected && selectedCount >= 3) {
+    alert('Maximum 3 competitors. Deselect one first.');
+    return;
+  }
+  state.discovered[i].selected = !state.discovered[i].selected;
+  renderDiscovery();
+}
+
+function updateDiscovered(i, field, val) {
+  state.discovered[i][field] = val;
+}
+function updateDiscoveredSocial(i, platform, val) {
+  if (!state.discovered[i].socials) state.discovered[i].socials = {};
+  state.discovered[i].socials[platform] = val || null;
+}
+
+function updateSelectCount() {
+  const count = state.discovered.filter(c => c.selected).length;
+  document.getElementById('toEnrichBtn').disabled = count === 0;
+}
+
+// ═══════════════════════════════════
+// PHASE 2 → 3: ENRICH
+// ═══════════════════════════════════
+function goToEnrich() {
+  state.selected = state.discovered.filter(c => c.selected);
+  if (state.selected.length === 0) {
+    showError('phase2Error', 'Select at least one competitor.');
+    return;
+  }
+  renderEnrichCards();
+  showPhase(3);
+}
+
+function renderEnrichCards() {
+  const container = document.getElementById('enrichCards');
+
+  // Client card first
+  container.innerHTML = `
+    <div class="card" style="border-left:3px solid var(--hawke-red);">
+      <div class="card-header">
+        <div class="card-number">YOUR CLIENT</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Business: ${esc(state.client.name)}</label>
+        <div class="text-sm text-mono">${esc(state.client.url)}</div>
+      </div>
+      <div class="paste-section">
+        <div class="paste-toggle" onclick="togglePaste('client_paste')">
+          ▶ Paste site content for deeper analysis
+        </div>
+        <div id="client_paste" class="paste-area hidden">
+          <textarea id="clientPaste" rows="6" placeholder="Paste homepage text, about page, key product pages — whatever gives context on positioning and offerings."></textarea>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Competitor cards
+  container.innerHTML += state.selected.map((c, i) => `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">COMPETITOR ${i + 1}</div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">Name</label>
+          <input type="text" value="${esc(c.name)}" onchange="state.selected[${i}].name=this.value">
+        </div>
+        <div class="field-group">
+          <label class="field-label">URL</label>
+          <input type="url" value="${esc(c.url)}" onchange="state.selected[${i}].url=this.value">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">GBP <span class="optional">(optional)</span></label>
+          <input type="url" value="${esc(c.gbp_url || '')}" onchange="state.selected[${i}].gbp_url=this.value">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Instagram <span class="optional">(optional)</span></label>
+          <input type="url" value="${esc(c.socials?.instagram || '')}" onchange="state.selected[${i}].socials.instagram=this.value">
+        </div>
+      </div>
+      <div class="paste-section">
+        <div class="paste-toggle" onclick="togglePaste('comp${i}_paste')">
+          ▶ Paste site content for deeper analysis
+        </div>
+        <div id="comp${i}_paste" class="paste-area hidden">
+          <textarea id="compPaste${i}" rows="6" placeholder="Paste homepage text, about page, services page content from ${esc(c.name) || 'this competitor'}."></textarea>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function togglePaste(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('hidden');
+  const toggle = el.previousElementSibling;
+  toggle.textContent = el.classList.contains('hidden') ? '▶ Paste site content for deeper analysis' : '▼ Paste site content for deeper analysis';
+}
+
+// ═══════════════════════════════════
+// PHASE 3 → 4: GENERATE REPORT
+// ═══════════════════════════════════
+async function generateReport() {
+  showLoading('ANALYZING', 'Building your competitive intel report...');
+
+  const loadingMessages = [
+    'Mapping competitive positioning...',
+    'Analyzing trust signals and differentiators...',
+    'Identifying content gaps and opportunities...',
+    'Generating strategic recommendations...',
+    'Formatting report...'
+  ];
+  let msgIndex = 0;
+  const msgInterval = setInterval(() => {
+    msgIndex = (msgIndex + 1) % loadingMessages.length;
+    document.getElementById('loadingText').textContent = loadingMessages[msgIndex];
+  }, 4000);
+
+  try {
+    const clientPaste = document.getElementById('clientPaste')?.value?.trim() || '';
+    const compData = state.selected.map((c, i) => {
+      const paste = document.getElementById(`compPaste${i}`)?.value?.trim() || '';
+      return { ...c, siteContent: paste };
+    });
+
+    const prompt = buildReportPrompt(state.client, clientPaste, compData);
+    const data = await callClaude(prompt);
+    const report = extractJSON(data);
+
+    if (!report) throw new Error('Could not parse report data');
+
+    state.report = report;
+    renderReport(report);
+    clearInterval(msgInterval);
+    hideLoading();
+    showPhase(4);
+
+  } catch (err) {
+    clearInterval(msgInterval);
+    hideLoading();
+    showError('phase3Error', `Report generation failed: ${err.message}. Try again or simplify the inputs.`);
+  }
+}
+
+function buildReportPrompt(client, clientContent, competitors) {
+  const compBlocks = competitors.map((c, i) => `
+COMPETITOR ${i+1}:
+- Name: ${c.name}
+- URL: ${c.url}
+- GBP: ${c.gbp_url || 'Not provided'}
+- Instagram: ${c.socials?.instagram || 'Not provided'}
+- Facebook: ${c.socials?.facebook || 'Not provided'}
+- LinkedIn: ${c.socials?.linkedin || 'Not provided'}
+${c.siteContent ? `- Site Content:\n${c.siteContent.substring(0, 3000)}` : '- Site Content: Not provided'}
+`).join('\n');
+
+  return `You are a senior competitive intelligence analyst at Hawke Media, a full-service digital marketing agency. Produce a rigorous, actionable competitive analysis.
+
+CLIENT:
+- Name: ${client.name}
+- URL: ${client.url}
+- Industry: ${client.industry || 'Not specified'}
+- Location: ${client.location || 'Not specified'}
+- Key selling points: ${client.selling || 'Not specified'}
+${clientContent ? `- Site Content:\n${clientContent.substring(0, 3000)}` : '- Site Content: Not provided'}
+
+${compBlocks}
+
+Generate a comprehensive competitive intelligence report. Respond ONLY in valid JSON with this exact structure (no markdown, no preamble):
+
+{
+  "executive_summary": "2-3 sentences: who's winning and why, biggest opportunity for the client",
+  "positioning_matrix": {
+    "dimensions": ["Business Name", "Core Positioning", "Primary Audience", "Key Services/Products", "Unique Value Prop", "Pricing Signal"],
+    "client": ["value for each dimension"],
+    "competitors": [
+      { "name": "string", "values": ["value for each dimension"] }
+    ]
+  },
+  "trust_signals": {
+    "dimensions": ["Testimonials/Reviews", "Certifications/Awards", "Press/Media", "Case Studies", "Social Proof", "Authority Signals"],
+    "client": { "signals": ["what the client has"], "score": "Strong/Moderate/Weak" },
+    "competitors": [
+      { "name": "string", "signals": ["what they have"], "score": "Strong/Moderate/Weak" }
+    ]
+  },
+  "content_gaps": [
+    { "topic": "string", "description": "why this matters", "competitors_covering": ["names"], "priority": "HIGH/MEDIUM/LOW" }
+  ],
+  "technical_health": {
+    "note": "Assessment based on available data — manual verification recommended for schema markup",
+    "observations": [
+      { "area": "string", "finding": "string", "recommendation": "string", "priority": "HIGH/MEDIUM/LOW" }
+    ]
+  },
+  "strategic_opportunities": [
+    { "opportunity": "string", "rationale": "string", "effort": "Low/Medium/High", "impact": "Low/Medium/High" }
+  ],
+  "data_limitations": ["List anything you couldn't assess due to missing data"]
+}
+
+Be specific, not generic. Reference actual content from the sites when available. If data is insufficient for a section, say so clearly in data_limitations rather than making things up. Prioritize actionable insights over comprehensive coverage.`;
+}
+
+// ═══════════════════════════════════
+// RENDER REPORT
+// ═══════════════════════════════════
+function renderReport(r) {
+  const container = document.getElementById('reportContainer');
+  const now = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+
+  container.innerHTML = `
+    <div class="report-header-bar">
+      <div class="report-meta">HAWKE AI STUDIO — COMPETITIVE INTEL SCAN</div>
+      <h1>${esc(state.client.name)} vs. Competitive Landscape</h1>
+      <div class="report-meta" style="margin-top:8px;">${now}</div>
+    </div>
+    <div class="report-body">
+
+      <!-- Executive Summary -->
+      <div class="report-section">
+        <div class="report-section-title">01 — Executive Summary</div>
+        <div class="report-text"><p>${esc(r.executive_summary)}</p></div>
+      </div>
+
+      <!-- Positioning Matrix -->
+      <div class="report-section">
+        <div class="report-section-title">02 — Positioning Matrix</div>
+        ${renderPositioningTable(r.positioning_matrix)}
+      </div>
+
+      <!-- Trust Signals -->
+      <div class="report-section">
+        <div class="report-section-title">03 — Trust Signal Comparison</div>
+        ${renderTrustSignals(r.trust_signals)}
+      </div>
+
+      <!-- Content Gaps -->
+      <div class="report-section">
+        <div class="report-section-title">04 — Content Gap Analysis</div>
+        ${renderContentGaps(r.content_gaps)}
+      </div>
+
+      <!-- Technical Health -->
+      <div class="report-section">
+        <div class="report-section-title">05 — Technical Health Check</div>
+        ${r.technical_health?.note ? `<p class="text-sm" style="margin-bottom:16px;font-style:italic;">${esc(r.technical_health.note)}</p>` : ''}
+        ${renderTechnical(r.technical_health?.observations || [])}
+      </div>
+
+      <!-- Strategic Opportunities -->
+      <div class="report-section">
+        <div class="report-section-title">06 — Strategic Opportunities</div>
+        ${renderOpportunities(r.strategic_opportunities)}
+      </div>
+
+      <!-- Data Limitations -->
+      ${r.data_limitations && r.data_limitations.length > 0 ? `
+      <div class="report-section">
+        <div class="report-section-title">Appendix — Data Limitations</div>
+        <div class="report-text">
+          ${r.data_limitations.map(d => `<p style="color:var(--hawke-gray-500);">• ${esc(d)}</p>`).join('')}
+        </div>
+      </div>` : ''}
+
+      <!-- Footer -->
+      <div style="margin-top:48px; padding-top:24px; border-top:1px solid var(--hawke-gray-200); display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-family:var(--hawke-mono);font-size:10px;color:var(--hawke-gray-400);text-transform:uppercase;letter-spacing:0.08em;">Powered by Hawke AI Studio</div>
+        </div>
+        <div style="font-family:var(--hawke-mono);font-size:10px;color:var(--hawke-gray-400);">${now}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPositioningTable(matrix) {
+  if (!matrix) return '<p class="text-sm">Insufficient data for positioning matrix.</p>';
+  const dims = matrix.dimensions || [];
+  const clientVals = matrix.client || [];
+  const comps = matrix.competitors || [];
+
+  let html = '<table class="report-table"><thead><tr>';
+  html += '<th>Dimension</th>';
+  html += `<th>${esc(state.client.name)}</th>`;
+  comps.forEach(c => html += `<th>${esc(c.name)}</th>`);
+  html += '</tr></thead><tbody>';
+
+  dims.forEach((dim, i) => {
+    html += '<tr>';
+    html += `<td style="font-weight:600;font-size:12px;color:var(--hawke-gray-500);text-transform:uppercase;letter-spacing:0.03em;">${esc(dim)}</td>`;
+    html += `<td class="client-col">${esc(clientVals[i] || '—')}</td>`;
+    comps.forEach(c => html += `<td>${esc((c.values || [])[i] || '—')}</td>`);
+    html += '</tr>';
+  });
+
+  html += '</tbody></table>';
+  return html;
+}
+
+function renderTrustSignals(ts) {
+  if (!ts) return '<p class="text-sm">Insufficient data for trust signal analysis.</p>';
+  const dims = ts.dimensions || [];
+  let html = '<table class="report-table"><thead><tr><th>Signal Type</th>';
+  html += `<th>${esc(state.client.name)}</th>`;
+  (ts.competitors || []).forEach(c => html += `<th>${esc(c.name)}</th>`);
+  html += '</tr></thead><tbody>';
+
+  dims.forEach((dim, i) => {
+    html += '<tr>';
+    html += `<td style="font-weight:600;font-size:12px;">${esc(dim)}</td>`;
+    html += `<td class="client-col">${esc((ts.client?.signals || [])[i] || '—')}</td>`;
+    (ts.competitors || []).forEach(c => html += `<td>${esc((c.signals || [])[i] || '—')}</td>`);
+    html += '</tr>';
+  });
+
+  // Score row
+  html += '<tr><td style="font-weight:700;">Overall Score</td>';
+  html += `<td class="client-col">${scoreTag(ts.client?.score)}</td>`;
+  (ts.competitors || []).forEach(c => html += `<td>${scoreTag(c.score)}</td>`);
+  html += '</tr>';
+
+  html += '</tbody></table>';
+  return html;
+}
+
+function renderContentGaps(gaps) {
+  if (!gaps || gaps.length === 0) return '<p class="text-sm">No significant content gaps identified.</p>';
+  let html = '<table class="report-table"><thead><tr><th>Topic</th><th>Description</th><th>Covered By</th><th>Priority</th></tr></thead><tbody>';
+  gaps.forEach(g => {
+    html += `<tr>
+      <td style="font-weight:600;">${esc(g.topic)}</td>
+      <td>${esc(g.description)}</td>
+      <td style="font-family:var(--hawke-mono);font-size:11px;">${(g.competitors_covering || []).map(esc).join(', ') || '—'}</td>
+      <td>${priorityTag(g.priority)}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  return html;
+}
+
+function renderTechnical(obs) {
+  if (!obs || obs.length === 0) return '<p class="text-sm">No technical observations available.</p>';
+  let html = '<table class="report-table"><thead><tr><th>Area</th><th>Finding</th><th>Recommendation</th><th>Priority</th></tr></thead><tbody>';
+  obs.forEach(o => {
+    html += `<tr>
+      <td style="font-weight:600;">${esc(o.area)}</td>
+      <td>${esc(o.finding)}</td>
+      <td>${esc(o.recommendation)}</td>
+      <td>${priorityTag(o.priority)}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  return html;
+}
+
+function renderOpportunities(opps) {
+  if (!opps || opps.length === 0) return '<p class="text-sm">No strategic opportunities identified.</p>';
+  let html = '<table class="report-table"><thead><tr><th>Opportunity</th><th>Rationale</th><th>Effort</th><th>Impact</th></tr></thead><tbody>';
+  opps.forEach(o => {
+    html += `<tr>
+      <td style="font-weight:600;">${esc(o.opportunity)}</td>
+      <td>${esc(o.rationale)}</td>
+      <td>${effortTag(o.effort)}</td>
+      <td>${effortTag(o.impact)}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  return html;
+}
+
+// ═══════════════════════════════════
+// TAGS
+// ═══════════════════════════════════
+function priorityTag(p) {
+  const cls = p === 'HIGH' ? 'tag-red' : p === 'MEDIUM' ? 'tag-yellow' : 'tag-gray';
+  return `<span class="tag ${cls}">${esc(p || 'N/A')}</span>`;
+}
+function scoreTag(s) {
+  const cls = s === 'Strong' ? 'tag-green' : s === 'Moderate' ? 'tag-yellow' : 'tag-red';
+  return `<span class="tag ${cls}">${esc(s || 'N/A')}</span>`;
+}
+function effortTag(e) {
+  const cls = e === 'High' ? 'tag-red' : e === 'Medium' ? 'tag-yellow' : 'tag-green';
+  return `<span class="tag ${cls}">${esc(e || 'N/A')}</span>`;
+}
+
+// ═══════════════════════════════════
+// API HELPER
+// ═══════════════════════════════════
+async function callClaude(prompt) {
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 4096,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+
+  if (!response.ok) {
+    const errData = await response.json().catch(() => ({}));
+    throw new Error(errData.error?.message || `API returned ${response.status}`);
+  }
+
+  const data = await response.json();
+  return data.content?.map(b => b.text || '').join('') || '';
+}
+
+function extractJSON(text) {
+  // Try direct parse
+  try { return JSON.parse(text); } catch {}
+  // Try extracting from markdown fences
+  const match = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  if (match) try { return JSON.parse(match[1].trim()); } catch {}
+  // Try finding first { to last }
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  if (start !== -1 && end > start) {
+    try { return JSON.parse(text.substring(start, end + 1)); } catch {}
+  }
+  return null;
+}
+
+// ═══════════════════════════════════
+// PDF EXPORT
+// ═══════════════════════════════════
+async function downloadPDF() {
+  const el = document.getElementById('reportContainer');
+  showLoading('EXPORTING', 'Generating branded PDF...');
+
+  try {
+    const canvas = await html2canvas(el, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#FFFFFF',
+      logging: false,
+      width: el.scrollWidth,
+      height: el.scrollHeight
+    });
+
+    // Create PDF-like download via canvas → image → link
+    const link = document.createElement('a');
+    link.download = `Competitive_Intel_Scan_${state.client.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+
+    hideLoading();
+  } catch (err) {
+    hideLoading();
+    // Fallback: print
+    window.print();
+  }
+}
+
+// ═══════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════
+function esc(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function showError(containerId, msg) {
+  document.getElementById(containerId).innerHTML = `<div class="error-msg">${msg}</div>`;
+  setTimeout(() => { document.getElementById(containerId).innerHTML = ''; }, 8000);
+}
+
+function showLoading(phase, text) {
+  document.getElementById('loadingPhase').textContent = phase;
+  document.getElementById('loadingText').textContent = text;
+  document.getElementById('loadingOverlay').classList.add('visible');
+}
+
+function hideLoading() {
+  document.getElementById('loadingOverlay').classList.remove('visible');
+}
+</script>
+</body>
+</html>
